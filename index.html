@@ -1,75 +1,230 @@
-<!DOCTYPE html>
+ 
+        <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CSS Chapter2</title>
-  </head>
-  <body>
-    <header>
-        <h1>Quora 
-            <button id="login">Log in</button>
-            <button id="signup">Sign up</button>
-        </h1>
-        <div>
-            <input type="text" placeholder="username">
-            <input type="password" placeholder="password">
-        </div>
-        <nav>
-            <ul>
-                <li><a href="/home">Home</a></li>
-                <li><a href="/following">Following</a></li>
-                <li><a href="/answer">Answer</a></li>
-                <li><a href="/spaces">Spaces</a></li>
-            </ul>
-        </nav>
-        <hr>
-    </header>
-    <main>
-        <p>
-        Adam &nbsp;&nbsp;
-        <a class="follow" href="/adam">Follow /abc</a></span>
-        </p>
-        <h3>What is the highest salary for a spacex engineer?</h3>
-        <span>
-            <button>+upvote</button>
-            <button>answer</button>
-        </span>
-        <hr />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
 
-        <p>
-        Bob &nbsp;&nbsp;
-        <a class="follow" href="/bob">Follow xyz</a>
-        </p>
-        <h3>What is the syllabus for JEE 2024?</h3>
-        <span>
-            <button>+upvote</button>
-            <button>answer</button>
-        </span>
-        <hr />
+         <!DOCTYPE html>
+<html>
+<head>
+    <title>Stride</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
 
-        <p>
-        Catlyn &nbsp;&nbsp;&nbsp;&nbsp;
-        <a class="follow" href="/catlyn">Follow pqr</a>
-        </p>
-        <h3>Why is the sky blue?</h3>
-        <span>
-            <button>+upvote</button>
-            <button>answer</button>
-        </span>
-        <hr />
+        header {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px 60px;
+        }
 
-        <p>
-            Dan &nbsp;&nbsp;&nbsp;&nbsp;
-            <a class="follow" href="/dan">Follow pqr</a>
-            </p>
-            <h3>Why is the sky blue?</h3>
-            <span>
-                <button>+upvote</button>
-                <button>answer</button>
-            </span>
-            <hr />
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 60px;
+            margin-top: -40px;
+        }
+
+        .card {
+            flex: 1 1 45%;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-top: 10px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .task-item .check {
+            display: none;
+            color: green;
+            font-weight: bold;
+        }
+
+        .task-item.completed span:first-child {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .task-item.completed .check {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Stride</h1>
+    <p>Own Your Progress</p>
+</header>
+
+<div class="container">
+
+    <!-- Task Manager -->
+    <div class="card">
+        <h3>Task Manager</h3>
+        <input type="text" id="taskInput" placeholder="Add a new task">
+        <button onclick="addTask()">Add</button>
+        <ul id="taskList"></ul>
+    </div>
+
+    <!-- Habit Tracker -->
+    <div class="card">
+        <h3>Habit Tracker</h3>
+        <input type="text" id="habitInput" placeholder="Add a new habit">
+        <button onclick="addHabit()">Add</button>
+        <ul id="habitList"></ul>
+    </div>
+
+    <!-- Focus Timer -->
+    <div class="card">
+        <h3>Focus Timer</h3>
+        <h2 id="time">25:00</h2>
+        <button onclick="startTimer()">Start</button>
+        <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <!-- Progress Stats -->
+    <div class="card">
+        <h3>Progress Stats</h3>
+        <p id="stats">Completed 0 of 0 tasks</p>
+    </div>
+
+</div>
+
+<script>
+    let totalTasks = 0;
+    let completedTasks = 0;
+
+    function addTask() {
+        const input = document.getElementById("taskInput");
+        const list = document.getElementById("taskList");
+
+        if (input.value.trim() === "") return;
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <span>${input.value}</span>
+            <span class="check">✔</span>
+        `;
+
+        li.classList.add("task-item");
+
+        li.addEventListener("click", function () {
+            li.classList.toggle("completed");
+
+            if (li.classList.contains("completed")) {
+                completedTasks++;
+            } else {
+                completedTasks--;
+            }
+
+            updateStats();
+        });
+
+        list.appendChild(li);
+        totalTasks++;
+        updateStats();
+        input.value = "";
+    }
+
+    function updateStats() {
+        document.getElementById("stats").innerText =
+            `Completed ${completedTasks} of ${totalTasks} tasks`;
+    }
+
+    function addHabit() {
+        const input = document.getElementById("habitInput");
+        const list = document.getElementById("habitList");
+
+        if (input.value.trim() === "") return;
+
+        const li = document.createElement("li");
+        li.textContent = input.value;
+
+        list.appendChild(li);
+        input.value = "";
+    }
+
+    let timeLeft = 1500;
+    let timerInterval = null;
+
+    function startTimer() {
+        if (timerInterval) return;
+
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                alert("Focus Session Completed!");
+                return;
+            }
+
+            timeLeft--;
+
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+
+            document.getElementById("time").innerText =
+                minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+        }, 1000);
+    }
+
+    function resetTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timeLeft = 1500;
+        document.getElementById("time").innerText = "25:00";
+    }
+</script>
+
+</body>
+</html>
     </main>
-  </body>
+
+</head>
+<body>
+<script src="script.js"></script>    
+</body>
 </html>
